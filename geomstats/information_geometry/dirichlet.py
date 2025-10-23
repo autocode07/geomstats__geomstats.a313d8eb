@@ -445,10 +445,6 @@ class DirichletMetric(RiemannianMetric):
                     geod.append(exp)
             else:
                 t_int = t
-                for point, vec in zip(initial_point, initial_tangent_vec):
-                    initial_state = gs.hstack([point, vec])
-                    solution = odeint(ivp, initial_state, t_int, ())
-                    geod.append(solution[:, : self.dim])
 
             return geod[0] if len(initial_point) == 1 else gs.stack(geod)
 
